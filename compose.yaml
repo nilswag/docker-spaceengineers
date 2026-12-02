@@ -1,0 +1,26 @@
+
+services:
+  space-engineers:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: florbo/space-engineers:custom
+    container_name: space-engineers
+    restart: unless-stopped
+
+    volumes:
+      - /srv/space-engineers/plugins:/appdata/space-engineers/plugins
+      - /srv/space-engineers/instances:/appdata/space-engineers/instances
+      - /srv/space-engineers/SpaceEngineersDedicated:/appdata/space-engineers/SpaceEngineersDedicated
+      - /srv/space-engineers/steamcmd:/root/.steam
+
+    ports:
+      - target: 27016
+        published: 27016
+        protocol: udp
+        mode: host
+
+    environment:
+      - WINEDEBUG=-all
+      - INSTANCE_NAME=florbo
+      - PUBLIC_IP=${PUBLIC_IP}
